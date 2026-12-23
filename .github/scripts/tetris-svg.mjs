@@ -10,6 +10,7 @@
 
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { lettering, C } from './glyphs.mjs'
 
 /* ---------- board / tetromino model (ported) ---------- */
 
@@ -26,14 +27,14 @@ const SHAPES = {
   L: [[2, 0], [0, 1], [1, 1], [2, 1]],
 }
 
-/* techwear palette — black / white / orange only */
+/* portfolio palette: ember, orange and amber, bone and graphite */
 const PALETTE = {
-  orange: '#FF6B00',
-  orangeB: '#FF8C2B',
-  amber: '#FFA552',
-  white: '#F0EEE9',
-  bone: '#C9C5BD',
-  steel: '#6E6E6E',
+  orange: C.brasa,
+  orangeB: C.naranja,
+  amber: C.ambar,
+  white: C.hueso,
+  bone: C.ceniza,
+  steel: '#5A5A63',
 }
 
 /* distribution: mostly orange/white, occasional muted accents */
@@ -210,8 +211,11 @@ const HEAD = 34
 const BOARD_W = COLS * CELL
 const BOARD_H = ROWS * CELL
 const SIDE_W = 92
-const W = PAD + BOARD_W + 12 + SIDE_W + PAD
-const H = PAD + HEAD + BOARD_H + PAD
+const SHADOW = 10 // orange offset behind the panel, like the portfolio cards
+const PW = PAD + BOARD_W + 12 + SIDE_W + PAD
+const PH = PAD + HEAD + BOARD_H + PAD
+const W = PW + SHADOW
+const H = PH + SHADOW
 
 const BX = PAD
 const BY = PAD + HEAD
@@ -279,25 +283,26 @@ function build(frames, opts) {
     body.push(`<rect class="b" style="animation-name:n${i}" x="${x}" y="${y}" width="${s}" height="${s}" rx="2"/>`)
   }
 
-  /* readouts: one <text> per distinct value, toggled with opacity */
+  /* readouts: one group of digit glyphs per distinct value, toggled with opacity */
   const readout = (field, prefix, x, y, cls) => {
     const distinct = [...new Set(frames.map(f => f[field]))]
     for (const v of distinct) {
       const series = frames.map(f => (f[field] === v ? 1 : 0))
       const kf = keyframesFor(series, n, (o) => `opacity:${o}`)
       const label = String(v).padStart(3, '0')
+      const digits = [...label].map((d, i) => `<use href="#d${d}" x="${x + i * 25}" y="${y - 12}"/>`).join('')
       if (kf.length <= 1) {
-        body.push(`<text class="${cls}" style="opacity:1" x="${x}" y="${y}">${label}</text>`)
+        body.push(`<g class="${cls}" style="opacity:1">${digits}</g>`)
         continue
       }
       css.push(`@keyframes ${prefix}${v}{${kf.join('')}}`)
-      body.push(`<text class="${cls}" style="animation-name:${prefix}${v}" x="${x}" y="${y}">${label}</text>`)
+      body.push(`<g class="${cls}" style="animation-name:${prefix}${v}">${digits}</g>`)
     }
   }
   readout('lines', 'l', SX, BY + 165, 'num')
   readout('pieces', 'p', SX, BY + 225, 'num')
 
-  /* static chrome: grid, frame, corner brackets, labels */
+  /* static chrome: grid lines (frame and labels are drawn below) */
   const grid = []
   for (let c = 0; c <= COLS; c++) {
     grid.push(`M${BX + c * CELL} ${BY}V${BY + BOARD_H}`)
@@ -306,51 +311,48 @@ function build(frames, opts) {
     grid.push(`M${BX} ${BY + r * CELL}H${BX + BOARD_W}`)
   }
 
-  const br = 12
-  const brackets = [
-    `M${PAD - 6} ${PAD + br}V${PAD - 6}H${PAD + br}`,
-    `M${W - PAD - br} ${PAD - 6}H${W - PAD + 6}V${PAD + br}`,
-    `M${W - PAD + 6} ${H - PAD - br}V${H - PAD + 6}H${W - PAD - br}`,
-    `M${PAD + br} ${H - PAD + 6}H${PAD - 6}V${H - PAD - br}`,
-  ]
+  const ink = (text, x, y, h, fill, anchor) => `<path d="${lettering(text, { x, y, h, anchor }).d}" fill="${fill}"/>`
+  const digitDefs = [...'0123456789'].map((d) => `<path id="d${d}" d="${lettering(d, { h: 24 }).d}"/>`).join('')
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Auto-playing Tetris board">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill-rule="evenodd" role="img" aria-label="Auto-playing Tetris board">
 <title>TETRIS // AUTOPLAY</title>
 <defs>
 <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#ffffff" stop-opacity=".07"/>
 <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
 </linearGradient>
+<linearGradient id="hot" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="${C.ambar}"/><stop offset=".45" stop-color="${C.naranja}"/><stop offset="1" stop-color="${C.brasa}"/>
+</linearGradient>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.1" fill="#fff" fill-opacity=".07"/></pattern>
+${digitDefs}
 </defs>
 <style>
 .b{animation-duration:${dur}s;animation-timing-function:steps(1,end);animation-iteration-count:infinite;fill:transparent}
-text{font-family:ui-monospace,"JetBrains Mono","SFMono-Regular",Consolas,monospace;dominant-baseline:middle}
-.tag{font-size:11px;font-weight:700;letter-spacing:.18em;fill:#FF6B00}
-.sub{font-size:9px;letter-spacing:.16em;fill:#6E6E6E}
-.lbl{font-size:9px;font-weight:700;letter-spacing:.18em;fill:#6E6E6E}
-.num{font-size:26px;font-weight:700;letter-spacing:.04em;fill:#F0EEE9;opacity:0;animation-duration:${dur}s;animation-timing-function:steps(1,end);animation-iteration-count:infinite}
+.num{fill:${C.hueso};opacity:0;animation-duration:${dur}s;animation-timing-function:steps(1,end);animation-iteration-count:infinite}
 @media (prefers-reduced-motion:reduce){.b,.num{animation:none}.num{opacity:0}}
 ${css.join('\n')}
 </style>
-<rect width="${W}" height="${H}" rx="10" fill="#0D1117"/>
-<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="10" fill="none" stroke="#23262D"/>
-<path d="${brackets.join(' ')}" fill="none" stroke="#FF6B00" stroke-width="1.5" stroke-linecap="square"/>
-<text class="tag" x="${PAD}" y="${PAD + 11}">TETRIS</text>
-<text class="sub" x="${PAD + 62}" y="${PAD + 11}">// AUTOPLAY</text>
-<text class="sub" x="${W - PAD}" y="${PAD + 11}" text-anchor="end">10 × 18</text>
-<path d="M${PAD} ${PAD + 22}H${W - PAD}" stroke="#23262D"/>
-<rect x="${BX}" y="${BY}" width="${BOARD_W}" height="${BOARD_H}" fill="#08090C"/>
+<rect x="${SHADOW}" y="${SHADOW}" width="${PW}" height="${PH}" rx="14" fill="${C.brasa}"/>
+<rect width="${PW}" height="${PH}" rx="14" fill="${C.negro}"/>
+<rect width="${PW}" height="${PH}" rx="14" fill="url(#dots)"/>
+<rect x="1" y="1" width="${PW - 2}" height="${PH - 2}" rx="13" fill="none" stroke="${C.plomo}" stroke-width="2"/>
+${ink('TETRIS', PAD, PAD + 4, 14, 'url(#hot)')}
+${ink('// AUTOPLAY', PAD + lettering('TETRIS', { h: 14 }).w + 10, PAD + 7, 9, C.ceniza)}
+${ink('10 X 18', PW - PAD, PAD + 7, 9, '#5A5A63', 'end')}
+<path d="M${PAD} ${PAD + 24}H${PW - PAD}" stroke="${C.plomo}"/>
+<rect x="${BX}" y="${BY}" width="${BOARD_W}" height="${BOARD_H}" fill="#08080A"/>
 <path d="${grid.join('')}" stroke="#FFFFFF" stroke-opacity=".045" stroke-width="1"/>
 ${body.join('\n')}
 <rect x="${BX}" y="${BY}" width="${BOARD_W}" height="${BOARD_H}" fill="url(#sheen)"/>
-<rect x="${BX - .5}" y="${BY - .5}" width="${BOARD_W + 1}" height="${BOARD_H + 1}" fill="none" stroke="#FF6B00" stroke-opacity=".45"/>
-<text class="lbl" x="${SX}" y="${BY + 10}">NEXT</text>
-<rect x="${MX - 4}" y="${MY - 4}" width="${MINI * 4 + 8}" height="${MINI * 4 + 8}" rx="4" fill="none" stroke="#23262D"/>
-<text class="lbl" x="${SX}" y="${BY + 143}">LINES</text>
-<text class="lbl" x="${SX}" y="${BY + 203}">PIECES</text>
-<path d="M${SX} ${BY + 253}H${SX + SIDE_W}" stroke="#23262D"/>
-<text class="sub" x="${SX}" y="${BY + 268}">HEURISTIC</text>
-<text class="sub" x="${SX}" y="${BY + 282}">AI  //  ON</text>
+<rect x="${BX - .5}" y="${BY - .5}" width="${BOARD_W + 1}" height="${BOARD_H + 1}" fill="none" stroke="${C.naranja}" stroke-opacity=".5"/>
+${ink('NEXT', SX, BY + 5, 9, C.ceniza)}
+<rect x="${MX - 4}" y="${MY - 4}" width="${MINI * 4 + 8}" height="${MINI * 4 + 8}" rx="4" fill="none" stroke="${C.plomo}"/>
+${ink('LINES', SX, BY + 138, 9, C.ceniza)}
+${ink('PIECES', SX, BY + 198, 9, C.ceniza)}
+<path d="M${SX} ${BY + 253}H${SX + SIDE_W}" stroke="${C.plomo}"/>
+${ink('HEURISTIC', SX, BY + 264, 8, '#5A5A63')}
+${ink('AI // ON', SX, BY + 278, 8, C.naranja)}
 </svg>
 `
 }

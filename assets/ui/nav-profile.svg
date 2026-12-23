@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="175" height="46" viewBox="0 0 175 46" fill-rule="evenodd" role="img" aria-label="02 PROFILE">
+<title>02 PROFILE</title>
+<defs>
+<linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB545"/><stop offset=".45" stop-color="#FC8B35"/><stop offset="1" stop-color="#FF5412"/></linearGradient></defs>
+<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="175" height="46" rx="11" fill="#0B0B0D"/><path d="M11 0H54.9V46H11A11 11 0 0 1 0 35V11A11 11 0 0 1 11 0Z" fill="url(#hot)"/><rect x="1" y="1" width="173" height="44" rx="10" fill="none" stroke="#3A3A41" stroke-width="2"/><path d="M17.96 16H26.92L28.88 17.96V28.04L26.92 30H17.96L16 28.04V17.96ZM20.76 19.92H24.12V26.08H20.76ZM30 16H40.92L42.88 17.96V24.4H34.76V25.8H42.88V30H30V21.6H38.12V20.2H30Z" fill="#0B0B0D"/><path d="M68.88 16H80.08L82.04 17.96V23.84L80.08 25.8H73.64V30H68.88ZM73.64 19.78H77.28V22.02H73.64ZM83.16 16H94.36L96.32 17.96V23.28L94.64 24.68L96.32 26.36V30H91.84V26.64L90.44 25.24H87.92V30H83.16ZM87.92 19.78H91.84V21.46H87.92ZM99.4 16H108.92L110.88 17.96V28.04L108.92 30H99.4L97.44 28.04V17.96ZM101.92 21.88H106.4V24.12H101.92ZM112 16H124.32V20.2H116.76V21.6H123.2V24.96H116.76V30H112ZM125.44 16H130.48V28.32L128.8 30H125.44ZM131.6 16H136.64V25.24H143.36V30H133.56L131.6 28.04ZM144.48 16H156.8V20.2H149.24V21.6H156.8V24.4H149.24V25.8H156.8V30H144.48Z" fill="#F1EFEC"/>
+</svg>

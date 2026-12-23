@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="157" height="64" viewBox="0 0 157 64" fill-rule="evenodd" role="img" aria-label="EMAIL">
+<title>EMAIL</title>
+<defs></defs>
+<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect y="6" width="157" height="58" rx="9" fill="#000"/><rect width="157" height="58" rx="9" fill="#0B0B0D"/><rect x="1" y="1" width="155" height="56" rx="8" fill="none" stroke="#3A3A41" stroke-width="2"/><path transform="translate(24 17) scale(1)" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#FC8B35" fill-rule="nonzero"/><path d="M60 21H74.08V25.8H65.44V27.4H74.08V30.6H65.44V32.2H74.08V37H60ZM75.36 21H81.44L84.96 25.8L88.48 21H94.56V37H89.44V29.32L86.56 32.84H83.36L80.48 29.32V37H75.36ZM98.08 21H108.64L110.88 23.24V37H105.44V32.52H101.28V37H95.84V23.24ZM101.28 25.48H105.44V28.04H101.28ZM112.16 21H117.92V35.08L116 37H112.16ZM119.2 21H124.96V31.56H132.64V37H121.44L119.2 34.76Z" fill="#F1EFEC"/>
+</svg>

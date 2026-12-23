@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="46" viewBox="0 0 166 46" fill-rule="evenodd" role="img" aria-label="01 ARCADE">
+<title>01 ARCADE</title>
+<defs>
+<linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB545"/><stop offset=".45" stop-color="#FC8B35"/><stop offset="1" stop-color="#FF5412"/></linearGradient></defs>
+<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="166" height="46" rx="11" fill="#0B0B0D"/><path d="M11 0H50.7V46H11A11 11 0 0 1 0 35V11A11 11 0 0 1 11 0Z" fill="url(#hot)"/><rect x="1" y="1" width="164" height="44" rx="10" fill="none" stroke="#3A3A41" stroke-width="2"/><path d="M17.96 16H26.92L28.88 17.96V28.04L26.92 30H17.96L16 28.04V17.96ZM20.76 19.92H24.12V26.08H20.76ZM31.12 16H38.68V30H33.92V20.2H31.12Z" fill="#0B0B0D"/><path d="M66.64 16H75.88L77.84 17.96V30H73.08V26.08H69.44V30H64.68V17.96ZM69.44 19.92H73.08V22.16H69.44ZM78.96 16H90.16L92.12 17.96V23.28L90.44 24.68L92.12 26.36V30H87.64V26.64L86.24 25.24H83.72V30H78.96ZM83.72 19.78H87.64V21.46H83.72ZM95.2 16H105.56V20.2H98V25.8H105.56V30H95.2L93.24 28.04V17.96ZM108.64 16H117.88L119.84 17.96V30H115.08V26.08H111.44V30H106.68V17.96ZM111.44 19.92H115.08V22.16H111.44ZM120.96 16H132.16L134.12 17.96V28.04L132.16 30H120.96ZM125.72 20.2H129.36V25.8H125.72ZM135.24 16H147.56V20.2H140V21.6H147.56V24.4H140V25.8H147.56V30H135.24Z" fill="#F1EFEC"/>
+</svg>

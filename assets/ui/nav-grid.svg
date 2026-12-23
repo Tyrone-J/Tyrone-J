@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="134" height="46" viewBox="0 0 134 46" fill-rule="evenodd" role="img" aria-label="05 GRID">
+<title>05 GRID</title>
+<defs>
+<linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB545"/><stop offset=".45" stop-color="#FC8B35"/><stop offset="1" stop-color="#FF5412"/></linearGradient></defs>
+<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="134" height="46" rx="11" fill="#0B0B0D"/><path d="M11 0H54.9V46H11A11 11 0 0 1 0 35V11A11 11 0 0 1 11 0Z" fill="url(#hot)"/><rect x="1" y="1" width="132" height="44" rx="10" fill="none" stroke="#3A3A41" stroke-width="2"/><path d="M17.96 16H26.92L28.88 17.96V28.04L26.92 30H17.96L16 28.04V17.96ZM20.76 19.92H24.12V26.08H20.76ZM30 16H42.88V20.2H34.76V21.6H40.92L42.88 23.56V28.04L40.92 30H30V25.8H38.12V24.4H30Z" fill="#0B0B0D"/><path d="M70.84 16H81.2V20.2H73.64V25.8H77V24.68H75.04V21.88H81.76V28.04L79.8 30H70.84L68.88 28.04V17.96ZM82.88 16H94.08L96.04 17.96V23.28L94.36 24.68L96.04 26.36V30H91.56V26.64L90.16 25.24H87.64V30H82.88ZM87.64 19.78H91.56V21.46H87.64ZM97.16 16H102.2V28.32L100.52 30H97.16ZM103.32 16H114.52L116.48 17.96V28.04L114.52 30H103.32ZM108.08 20.2H111.72V25.8H108.08Z" fill="#F1EFEC"/>
+</svg>
